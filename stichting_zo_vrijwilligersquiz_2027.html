@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maak 2027 bijzonder! | Stichting ZO!</title>
+<style>
+:root{
+  --green:#087f72; --deep:#075d57; --lime:#c8df4b; --mint:#e8f5f1;
+  --cream:#fbfaf4; --ink:#203b38; --muted:#607572; --white:#fff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#edf7f3,#fbfaf4 55%,#f2f7df);font-family:Arial,Helvetica,sans-serif;color:var(--ink);min-height:100vh;padding:24px}
+.wrap{max-width:760px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 24px}
+.brand{font-weight:800;letter-spacing:.02em;color:var(--deep);font-size:1.15rem}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:.72rem;letter-spacing:.08em;margin-top:3px}
+.pill{background:var(--lime);padding:8px 13px;border-radius:99px;font-size:.78rem;font-weight:700}
+main{background:var(--white);border-radius:26px;padding:clamp(22px,5vw,42px);box-shadow:0 18px 55px #174d4018}
+.kicker{color:var(--green);font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.03;margin:12px 0;color:var(--deep)}
+h2{font-size:1.65rem;line-height:1.15;margin:10px 0 12px;color:var(--deep)}
+p{line-height:1.6;color:var(--muted)}
+.progress{height:7px;background:#e8efeb;border-radius:10px;overflow:hidden;margin:22px 0 28px}
+.bar{height:100%;width:0;background:var(--green);transition:width .25s}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:22px 0}
+.option{border:1.5px solid #dce8e3;border-radius:16px;padding:16px;text-align:left;background:#fff;color:var(--ink);cursor:pointer;min-height:100px;transition:.15s}
+.option:hover,.option.selected{border-color:var(--green);background:var(--mint);transform:translateY(-1px)}
+.option strong{display:block;margin:7px 0 4px;font-size:1rem}
+.option span{font-size:.86rem;color:var(--muted);line-height:1.35}
+.emoji{font-size:1.55rem}
+.actions{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+button.primary,button.secondary,.link{border:0;border-radius:99px;padding:13px 22px;font-weight:700;cursor:pointer;font-size:.95rem;text-decoration:none;display:inline-block}
+.primary{background:var(--green);color:white}.primary:hover{background:var(--deep)}
+.secondary{background:#edf3f0;color:var(--deep)}
+.primary:disabled{opacity:.35;cursor:not-allowed}
+.result{background:var(--mint);border-radius:20px;padding:22px;margin:20px 0}
+.result h3{margin:6px 0;color:var(--deep);font-size:1.5rem}
+.tag{display:inline-block;background:white;border-radius:99px;padding:7px 11px;margin:5px 5px 0 0;font-size:.82rem;color:var(--deep)}
+.note{font-size:.82rem;border-left:3px solid var(--lime);padding-left:12px;margin-top:22px}
+footer{text-align:center;font-size:.8rem;color:var(--muted);padding:20px 10px}
+a{color:var(--deep);font-weight:700}
+@media(max-width:520px){body{padding:12px}.pill{font-size:.68rem}header{margin-bottom:14px}main{border-radius:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand">STICHTING ZO!<small>SAMEN MAKEN WE HET VERSCHIL</small></div><div class="pill">GOED VOORNEMEN 2027</div></header>
+<main>
+<div class="kicker" id="kicker">Ontdek wat bij jou past</div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<section id="screen"></section>
+</main>
+<footer>Een klein beetje van jouw tijd kan veel betekenen voor een ander.</footer>
+</div>
+<script>
+const answers={interest:[],time:"",style:"",area:""};
+const steps=[
+ {key:"interest",title:"Waar word jij enthousiast van?",sub:"Kies één of meer onderwerpen die bij jou passen.",multi:true,opts:[
+ ["🤝","Mensen helpen","Een luisterend oor, gezelschap of praktische steun."],
+ ["🐾","Dieren","Helpen bij dieren of een dierenorganisatie."],
+ ["🌳","Natuur & buiten","Lekker buiten bezig zijn en de buurt groener maken."],
+ ["🎉","Activiteiten organiseren","Helpen bij evenementen, ontmoeting of activiteiten."],
+ ["🛠️","Praktisch & klussen","Met je handen iets betekenen."],
+ ["🎨","Creatief","Maken, bedenken, schrijven of iets moois organiseren."]
+ ]},
+ {key:"time",title:"Hoeveel tijd heb je ongeveer?",sub:"Er is geen goed of fout antwoord. Ook af en toe helpen telt!",opts:[
+ ["⏱️","Een paar uurtjes per maand","Flexibel en af en toe."],
+ ["📅","Een dagdeel per week","Ik maak graag regelmatig tijd vrij."],
+ ["🌞","Meerdere momenten per week","Ik ben vaker beschikbaar."],
+ ["🎈","Af en toe of bij een activiteit","Liever losse momenten of eenmalig."]
+ ]},
+ {key:"style",title:"Wat voor manier van helpen past bij jou?",sub:"Kies wat jou het meeste aanspreekt.",opts:[
+ ["👥","Samen met anderen","Gezellig in een team of groep."],
+ ["💬","Eén-op-één contact","Persoonlijk contact en aandacht."],
+ ["🧩","Achter de schermen","Ik help graag met organiseren of regelen."],
+ ["🚀","Lekker zelfstandig","Ik pak graag zelf iets op."]
+ ]},
+ {key:"area",title:"Waar wil je graag iets betekenen?",sub:"Kies de plek die voor jou prettig is.",opts:[
+ ["📍","Dicht bij huis","In mijn eigen dorp of wijk."],
+ ["🚲","In de gemeente Zuidplas","Ik ben bereid iets verder te reizen."],
+ ["💻","Ook vanuit huis","Bijvoorbeeld digitaal of administratief."],
+ ["🌍","Maakt mij niet uit","Als het maar bij mij past."]
+ ]}
+];
+let index=-1;
+const screen=document.getElementById("screen"),bar=document.getElementById("bar"),kicker=document.getElementById("kicker");
+function render(){
+ if(index<0){bar.style.width="0%";kicker.textContent="Ontdek wat bij jou past";screen.innerHTML=`
+ <div style="font-size:3rem">✨</div><h1>Maak 2027 bijzonder!</h1>
+ <h2 style="font-size:1.25rem;color:var(--green)">Ontdek welk vrijwilligerswerk bij jou past.</h2>
+ <p>Wil je in het nieuwe jaar iets betekenen voor een ander, je buurt of de natuur? Beantwoord een paar korte vragen en ontdek welke richting bij jou zou kunnen passen.</p>
+ <div class="result"><strong>Jouw tijd maakt verschil.</strong><p style="margin-bottom:0">Je hoeft niet meteen precies te weten wat je wilt. We helpen je op weg.</p></div>
+ <div class="actions"><span></span><button class="primary" onclick="index=0;render()">Start de ontdekkingstocht →</button></div>`;return}
+ if(index>=steps.length){showResult();return}
+ const s=steps[index];kicker.textContent=`Stap ${index+1} van ${steps.length}`;
+ bar.style.width=((index)/steps.length*100)+"%";
+ screen.innerHTML=`<h2>${s.title}</h2><p>${s.sub}</p><div class="grid">${s.opts.map((o,i)=>`
+ <button class="option ${selected(s.key,o[1])?'selected':''}" onclick="choose('${s.key}','${o[1]}',${s.multi})">
+ <div class="emoji">${o[0]}</div><strong>${o[1]}</strong><span>${o[2]}</span></button>`).join("")}</div>
+ <div class="actions"><button class="secondary" onclick="index--;render()">← Vorige</button><button class="primary" id="next" ${answers[s.key].length===0 && !answers[s.key]?'disabled':''} onclick="index++;render()">Volgende →</button></div>`;
+}
+function selected(key,val){return Array.isArray(answers[key])?answers[key].includes(val):answers[key]===val}
+function choose(key,val,multi){
+ if(multi){const a=answers[key];answers[key]=a.includes(val)?a.filter(x=>x!==val):[...a,val]}
+ else answers[key]=val;
+ render();
+}
+function showResult(){
+ bar.style.width="100%";kicker.textContent="Jouw eerste richting";
+ const interests=answers.interest;
+ let profile="De Betrokken Verbinder",desc="Je vindt het waardevol om iets voor mensen te betekenen en contact te maken.";
+ if(interests.includes("Dieren")){profile="De Dierenliefhebber";desc="Je hart ligt bij dieren en je wilt graag bijdragen aan hun welzijn."}
+ else if(interests.includes("Natuur & buiten")){profile="De Buitenmens";desc="Je krijgt energie van buiten zijn en iets doen voor je leefomgeving."}
+ else if(interests.includes("Activiteiten organiseren")){profile="De Sfeermaker";desc="Je helpt graag mensen samenbrengen en maakt activiteiten mogelijk."}
+ else if(interests.includes("Praktisch & klussen")){profile="De Aanpakker";desc="Je steekt graag de handen uit de mouwen en ziet graag direct resultaat."}
+ else if(interests.includes("Creatief")){profile="De Creatieveling";desc="Je denkt graag mee, maakt dingen en brengt ideeën tot leven."}
+ else if(interests.includes("Mensen helpen")){profile="De Betrokken Verbinder";desc="Je vindt het waardevol om iets voor mensen te betekenen en contact te maken."}
+ screen.innerHTML=`<div style="font-size:2.5rem">🌟</div><h2>Dit zou bij jou kunnen passen!</h2><div class="result"><div class="kicker">Jouw profiel</div><h3>${profile}</h3><p>${desc}</p><p><strong>Jouw voorkeuren</strong></p>${interests.map(x=>`<span class="tag">${x}</span>`).join("")}<span class="tag">${answers.time}</span><span class="tag">${answers.style}</span><span class="tag">${answers.area}</span></div>
+ <p>Dit profiel is een eerste inspiratie. Op Zovoorelkaar kun je actuele vrijwilligersmogelijkheden bekijken en ontdekken welke organisatie of vacature echt bij je past.</p>
+ <div class="actions"><button class="secondary" onclick="index=3;render()">← Antwoorden aanpassen</button><a class="primary link" href="https://zovoorelkaar.nl/elkaar-helpen" target="_blank" rel="noopener">Bekijk mogelijkheden op Zovoorelkaar ↗</a></div>
+ <p class="note">Dit is een demo: de uitkomst is gebaseerd op jouw antwoorden en is geen automatische koppeling met actuele vacatures. Voor persoonlijk advies kun je contact opnemen met het Vrijwilligers Informatie Punt van Stichting ZO!.</p>
+ <div style="text-align:center;margin-top:20px"><button class="secondary" onclick="Object.keys(answers).forEach(k=>answers[k]=Array.isArray(answers[k])?[]:'');index=-1;render()">Opnieuw beginnen</button></div>`;
+}
+render();
+</script>
+</body></html>
